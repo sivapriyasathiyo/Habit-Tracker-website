@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="habitApp">
+<head>
+  <meta charset="UTF-8" />
+  <title>Habit Tracker with Motivational Quotes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body ng-controller="HabitController">
+
+  <h1>Personal Habit Tracker</h1>
+
+  <input type="text" ng-model="newHabit" placeholder="Add a new habit" ng-keypress="checkEnter($event)" />
+  <button ng-click="addHabit()">Add Habit</button>
+
+  <ul>
+    <li ng-repeat="habit in habits track by $index">
+      <input type="checkbox" ng-model="habit.doneToday" ng-change="toggleDone(habit)" />
+      <span ng-class="{'done': habit.doneToday}">{{habit.name}}</span>
+      <span class="streak">🔥 Streak: {{habit.streak}} days</span>
+    </li>
+  </ul>
+
+  <div class="quote" ng-if="motivationalQuote">
+    "{{motivationalQuote}}"
+  </div>
+
+</body>
+</html>
